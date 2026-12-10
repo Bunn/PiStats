@@ -188,6 +188,7 @@
 				Alerting/MacMonitoringScheduler.swift,
 				Assets.xcassets,
 				ContentView.swift,
+				MacAppDelegate.swift,
 				MacAppGroupMigration.swift,
 				macOSApp.swift,
 				MacPiholeSetupView.swift,

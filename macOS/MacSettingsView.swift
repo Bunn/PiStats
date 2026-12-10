@@ -53,6 +53,24 @@ struct MacSettingsView: View {
                     .toggleStyle(.switch)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
+                Toggle(isOn: $prefs.showInMenuBar) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(UserText.Settings.showInMenuBarToggle)
+                        Text(UserText.Settings.showInMenuBarDescription)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .toggleStyle(.switch)
+                .frame(maxWidth: .infinity, alignment: .leading)
+
+                if !prefs.showInMenuBar {
+                    Button(UserText.Settings.quitButton) {
+                        NSApp.terminate(nil)
+                    }
+                }
+
                 Divider()
 
                 Toggle("Enable notifications", isOn: $alertSettings.masterEnabled)

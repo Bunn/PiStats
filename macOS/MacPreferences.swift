@@ -23,6 +23,13 @@ final class MacPreferences: ObservableObject {
             saveSyncConfigurationChanges()
         }
     }
+    /// When off, Pi Stats keeps running without a menu bar icon, so widgets
+    /// and notifications stay up to date.
+    @Published var showInMenuBar: Bool = true {
+        didSet {
+            defaults.set(showInMenuBar, forKey: PreferencesConstants.Keys.showInMenuBar)
+        }
+    }
 
     private let defaults: UserDefaults
     init(defaults: UserDefaults = UserDefaults.shared()) {
@@ -38,6 +45,11 @@ final class MacPreferences: ObservableObject {
             from: defaults,
             key: PreferencesConstants.Keys.syncConfigurationChanges,
             defaultValue: false
+        )
+        self.showInMenuBar = Self.loadBoolValue(
+            from: defaults,
+            key: PreferencesConstants.Keys.showInMenuBar,
+            defaultValue: true
         )
     }
 

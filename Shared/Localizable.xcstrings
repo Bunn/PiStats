@@ -64,6 +64,26 @@
         }
       }
     },
+    "Show in menu bar" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar na barra de menus"
+          }
+        }
+      }
+    },
+    "When hidden, Pi Stats keeps running in the background so widgets and notifications stay up to date. Open Pi Stats again or click a widget to get back here." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando oculto, o Pi Stats continua rodando em segundo plano para manter os widgets e as notificações atualizados. Abra o Pi Stats novamente ou clique em um widget para voltar aqui."
+          }
+        }
+      }
+    },
     "·" : {
 
     },

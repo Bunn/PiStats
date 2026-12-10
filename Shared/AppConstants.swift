@@ -212,6 +212,9 @@ public struct UserText {
         public static let syncConfigurationChangesDescription = String(localized: "Automatically applies future domain, blocklist, and other configuration changes to every configured Pi-hole. When off, Pi Stats asks each time.")
         public static let temperatureScaleLabel = String(localized: "Temperature Scale")
         public static let startAtLoginToggle = String(localized: "Start Pi Stats when macOS begins")
+        public static let showInMenuBarToggle = String(localized: "Show in menu bar")
+        public static let showInMenuBarDescription = String(localized: "When hidden, Pi Stats keeps running in the background so widgets and notifications stay up to date. Open Pi Stats again or click a widget to get back here.")
+        public static let quitButton = String(localized: "Quit Pi Stats")
         public static let versionLabel = String(localized: "Version")
         public static let sourceCodeLink = String(localized: "Pi Stats source code")
         public static let macOSLink = String(localized: "Pi Stats for macOS")
@@ -431,6 +434,7 @@ public struct PreferencesConstants {
         public static let showTopDomains = "showTopDomains"
         public static let startAtLogin = "startAtLogin"
         public static let syncConfigurationChanges = "syncConfigurationChanges"
+        public static let showInMenuBar = "showInMenuBar"
     }
     
     public struct Defaults {
