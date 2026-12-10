@@ -1,14 +1,18 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "---" : {
-
-    },
-    "—" : {
-
-    },
     "%@" : {
-
+      "shouldTranslate" : false
+    },
+    "%@ blocked today" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ bloqueadas hoje"
+          }
+        }
+      }
     },
     "%@ blocking paused" : {
       "extractionState" : "stale",
@@ -17,6 +21,110 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bloqueio pausado em %@"
+          }
+        }
+      }
+    },
+    "%@ of queries blocked" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ das consultas bloqueadas"
+          }
+        }
+      }
+    },
+    "%lld" : {
+      "shouldTranslate" : false
+    },
+    "%lld of %lld paused" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld de %2$lld pausados"
+          }
+        }
+      }
+    },
+    "%lld Pi-holes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Pi-holes"
+          }
+        }
+      }
+    },
+    "%lld unreachable" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld inacessíveis"
+          }
+        }
+      }
+    },
+    "+%lld more" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%lld outros"
+          }
+        }
+      }
+    },
+    "---" : {},
+    "1 hour" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 hora"
+          }
+        }
+      }
+    },
+    "1 minute" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 minuto"
+          }
+        }
+      }
+    },
+    "15 minutes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "15 minutos"
+          }
+        }
+      }
+    },
+    "30 minutes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 minutos"
+          }
+        }
+      }
+    },
+    "5 minutes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5 minutos"
           }
         }
       }
@@ -51,11 +159,175 @@
         }
       }
     },
-    "Blocking" : {
-
+    "Add a Pi-hole" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar um Pi-hole"
+          }
+        }
+      }
     },
-    "Choose which Pi-hole to display in the widget" : {
-
+    "Add a Pi-hole in Pi Stats first." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicione um Pi-hole no Pi Stats primeiro."
+          }
+        }
+      }
+    },
+    "Add one in Pi Stats to see it here." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicione um no Pi Stats para vê-lo aqui."
+          }
+        }
+      }
+    },
+    "All paused" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos pausados"
+          }
+        }
+      }
+    },
+    "All Pi-holes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos os Pi-holes"
+          }
+        }
+      }
+    },
+    "All protected" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos protegidos"
+          }
+        }
+      }
+    },
+    "Allowed" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitidas"
+          }
+        }
+      }
+    },
+    "Blocked" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloqueadas"
+          }
+        }
+      }
+    },
+    "Blocked %" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "% bloqueadas"
+          }
+        }
+      }
+    },
+    "blocked today" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bloqueadas hoje"
+          }
+        }
+      }
+    },
+    "Blocking" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloqueio"
+          }
+        }
+      }
+    },
+    "Blocking Enabled" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloqueio ativado"
+          }
+        }
+      }
+    },
+    "Blocklist" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lista de bloqueio"
+          }
+        }
+      }
+    },
+    "Choose how long the Pause All button pauses blocking." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha por quanto tempo o botão Pausar Todos suspende o bloqueio."
+          }
+        }
+      }
+    },
+    "Choose which Pi-hole to show, and how long its pause button pauses blocking." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha qual Pi-hole mostrar e por quanto tempo o botão de pausa suspende o bloqueio."
+          }
+        }
+      }
+    },
+    "Connecting…" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectando…"
+          }
+        }
+      }
+    },
+    "Couldn't reach your Pi-hole." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível acessar seu Pi-hole."
+          }
+        }
+      }
     },
     "Disable %@" : {
       "localizations" : {
@@ -77,25 +349,235 @@
         }
       }
     },
-    "Enable or disable the Pi-hole" : {
-
-    },
     "Enabled" : {
-
-    },
-    "Memory Used" : {
-      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Memória em Uso"
+            "value" : "Ativado"
           }
         }
       }
     },
-    "Monitor your Raspberry Pi's system metrics" : {
-
+    "Every Pi-hole at a glance, with one button to pause or resume them all." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos os seus Pi-holes de relance, com um botão para pausar ou retomar todos."
+          }
+        }
+      }
+    },
+    "History appears once Pi Stats has collected some data." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O histórico aparece quando o Pi Stats tiver coletado alguns dados."
+          }
+        }
+      }
+    },
+    "Hour" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hora"
+          }
+        }
+      }
+    },
+    "Last 24 Hours" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Últimas 24 horas"
+          }
+        }
+      }
+    },
+    "Last 24 Hours, Combined" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Últimas 24 horas, combinadas"
+          }
+        }
+      }
+    },
+    "Last seen %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visto às %@"
+          }
+        }
+      }
+    },
+    "List" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lista"
+          }
+        }
+      }
+    },
+    "Load" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carga"
+          }
+        }
+      }
+    },
+    "Memory" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memória"
+          }
+        }
+      }
+    },
+    "Most Active Clients" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clientes mais ativos"
+          }
+        }
+      }
+    },
+    "Most active clients" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clientes mais ativos"
+          }
+        }
+      }
+    },
+    "Most Blocked Clients" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clientes mais bloqueados"
+          }
+        }
+      }
+    },
+    "Most blocked clients" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clientes mais bloqueados"
+          }
+        }
+      }
+    },
+    "No Pi-holes yet" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum Pi-hole ainda"
+          }
+        }
+      }
+    },
+    "Nothing to show yet" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada para mostrar ainda"
+          }
+        }
+      }
+    },
+    "Partially paused" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parcialmente pausado"
+          }
+        }
+      }
+    },
+    "Pause" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausar"
+          }
+        }
+      }
+    },
+    "Pause %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausar %@"
+          }
+        }
+      }
+    },
+    "Pause All" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausar todos"
+          }
+        }
+      }
+    },
+    "Pause All %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausar todos %@"
+          }
+        }
+      }
+    },
+    "Pause blocking for" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausar bloqueio por"
+          }
+        }
+      }
+    },
+    "Pause blocking for a minute, five, thirty, or an hour, and resume with one tap." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause o bloqueio por um, cinco ou trinta minutos, ou por uma hora, e retome com um toque."
+          }
+        }
+      }
     },
     "Pause blocking on all your Pi-holes for a set time." : {
       "localizations" : {
@@ -107,8 +589,55 @@
         }
       }
     },
+    "Pause Duration" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duração da pausa"
+          }
+        }
+      }
+    },
+    "Pause For" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausar por"
+          }
+        }
+      }
+    },
+    "Pause Seconds" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segundos de pausa"
+          }
+        }
+      }
+    },
     "Paused" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausado"
+          }
+        }
+      }
+    },
+    "Paused %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausado %@"
+          }
+        }
+      }
     },
     "Paused until %@" : {
       "localizations" : {
@@ -120,20 +649,55 @@
         }
       }
     },
+    "Paused until you resume" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausado até você retomar"
+          }
+        }
+      }
+    },
     "Pi-hole" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pi-hole"
+          }
+        }
+      }
     },
     "Pi-hole Blocking" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloqueio do Pi-hole"
+          }
+        }
+      }
     },
     "Pi-hole Control" : {
-
-    },
-    "Pi-hole has been %@" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controle do Pi-hole"
+          }
+        }
+      }
     },
     "Pi-hole ID" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID do Pi-hole"
+          }
+        }
+      }
     },
     "Pi-hole is blocking again" : {
       "localizations" : {
@@ -156,7 +720,54 @@
       }
     },
     "Pi-hole Stats" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estatísticas do Pi-hole"
+          }
+        }
+      }
+    },
+    "Protected" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protegido"
+          }
+        }
+      }
+    },
+    "Queries" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consultas"
+          }
+        }
+      }
+    },
+    "Queries over the last 24 hours" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consultas nas últimas 24 horas"
+          }
+        }
+      }
+    },
+    "queries today" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "consultas hoje"
+          }
+        }
+      }
     },
     "Quick Disable Configuration" : {
       "localizations" : {
@@ -208,12 +819,42 @@
         }
       }
     },
+    "Resume" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retomar"
+          }
+        }
+      }
+    },
+    "Resume All" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retomar todos"
+          }
+        }
+      }
+    },
     "Resumed" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retomado"
+          }
+        }
+      }
+    },
+    "Resuming…" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retomando…"
           }
         }
       }
@@ -228,17 +869,35 @@
         }
       }
     },
-    "See which devices make the most queries and get the most blocks" : {
-
-    },
-    "See your most blocked domains at a glance" : {
-
+    "See whether your Pi-hole is protecting you, and pause it with one tap." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veja se seu Pi-hole está protegendo você e pause-o com um toque."
+          }
+        }
+      }
     },
     "Select Pi-hole" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecionar Pi-hole"
+          }
+        }
+      }
     },
     "Set Pi-hole Blocking" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Definir bloqueio do Pi-hole"
+          }
+        }
+      }
     },
     "System Metrics" : {
       "localizations" : {
@@ -250,17 +909,135 @@
         }
       }
     },
-    "Toggle ad blocking for all your Pi-holes." : {
-
+    "Temp." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temp."
+          }
+        }
+      }
     },
-    "Toggle Pi-hole" : {
-
+    "Temperature" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temperatura"
+          }
+        }
+      }
+    },
+    "Temperature, load, memory, and uptime of the device running Pi-hole." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temperatura, carga, memória e tempo ativo do dispositivo que executa o Pi-hole."
+          }
+        }
+      }
+    },
+    "The devices on your network that make the most queries." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os dispositivos da sua rede que fazem mais consultas."
+          }
+        }
+      }
+    },
+    "The domains your Pi-hole blocks most often." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os domínios que seu Pi-hole mais bloqueia."
+          }
+        }
+      }
+    },
+    "Toggle ad blocking for all your Pi-holes." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ative ou desative o bloqueio de anúncios em todos os seus Pi-holes."
+          }
+        }
+      }
+    },
+    "Top Allowed" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais permitidos"
+          }
+        }
+      }
+    },
+    "Top allowed domains" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Domínios mais permitidos"
+          }
+        }
+      }
+    },
+    "Top Blocked" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais bloqueados"
+          }
+        }
+      }
     },
     "Top Blocked Domains" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Domínios mais bloqueados"
+          }
+        }
+      }
+    },
+    "Top blocked domains" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Domínios mais bloqueados"
+          }
+        }
+      }
     },
     "Top Clients" : {
-
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Principais clientes"
+          }
+        }
+      }
+    },
+    "Turn on system metrics for this Pi-hole in Pi Stats." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ative as métricas do sistema para este Pi-hole no Pi Stats."
+          }
+        }
+      }
     },
     "Turn Pi-hole blocking back on" : {
       "localizations" : {
@@ -268,6 +1045,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reativar o bloqueio do Pi-hole"
+          }
+        }
+      }
+    },
+    "Unreachable" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inacessível"
+          }
+        }
+      }
+    },
+    "until blocking resumes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "até o bloqueio voltar"
+          }
+        }
+      }
+    },
+    "Until resumed" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Até retomar"
           }
         }
       }
@@ -282,12 +1089,30 @@
         }
       }
     },
-    "View all Pi-hole statistics at a glance" : {
-
+    "Uptime" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo ativo"
+          }
+        }
+      }
     },
-    "View status and quickly enable/disable your Pi-hole" : {
-
-    }
+    "Your Pi-hole's status and what it blocked today, on the Lock Screen." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O status do seu Pi-hole e o que ele bloqueou hoje, na Tela Bloqueada."
+          }
+        }
+      }
+    },
+    "·" : {
+      "shouldTranslate" : false
+    },
+    "—" : {}
   },
   "version" : "1.0"
 }

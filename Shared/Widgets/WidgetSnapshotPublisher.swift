@@ -2,8 +2,9 @@
 //  WidgetSnapshotPublisher.swift
 //  PiStats
 //
-//  Mirrors what the menu bar app already knows about each Pi-hole into the
-//  shared widget snapshot file, and asks WidgetKit to reload sparingly:
+//  Mirrors what the app already knows about each Pi-hole (the Mac menu bar
+//  app always, the iOS app while it's open) into the shared widget snapshot
+//  file, and asks WidgetKit to reload sparingly:
 //  immediately when something visible changes (blocking status, Pi-holes
 //  added or removed), otherwise at most every few minutes.
 //
@@ -15,7 +16,8 @@ import WidgetKit
 
 @MainActor
 final class WidgetSnapshotPublisher {
-    private unowned let dataManager: PiholeDataManager
+    private let updaters: () -> [PiholeSummaryDataUpdater]
+    private let changes: AnyPublisher<Void, Never>
     private var cancellables = Set<AnyCancellable>()
     private var isStarted = false
 
@@ -31,8 +33,12 @@ final class WidgetSnapshotPublisher {
     /// Keep the file reasonably fresh for the widgets' own scheduled reloads.
     private let minimumWriteInterval: TimeInterval = 30
 
-    init(dataManager: PiholeDataManager) {
-        self.dataManager = dataManager
+    /// - Parameters:
+    ///   - updaters: The Pi-holes currently known to the app.
+    ///   - changes: Fires whenever any of their data may have changed.
+    init(updaters: @escaping () -> [PiholeSummaryDataUpdater], changes: AnyPublisher<Void, Never>) {
+        self.updaters = updaters
+        self.changes = changes
     }
 
     deinit {
@@ -44,7 +50,7 @@ final class WidgetSnapshotPublisher {
         guard !isStarted else { return }
         isStarted = true
 
-        dataManager.objectWillChange
+        changes
             .debounce(for: .seconds(1.5), scheduler: RunLoop.main)
             .sink { [weak self] _ in self?.publish() }
             .store(in: &cancellables)
@@ -63,9 +69,7 @@ final class WidgetSnapshotPublisher {
     private func publish(forceReload: Bool = false) {
         let previous = PiholeWidgetSnapshotStore.load()
         let previousByID = Dictionary(previous.piholes.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-        let updaters = dataManager.listUpdater?.dataUpdaters ?? []
-
-        let snapshots = updaters.map { makeSnapshot(from: $0, previous: previousByID[$0.pihole.uuid]) }
+        let snapshots = updaters().map { makeSnapshot(from: $0, previous: previousByID[$0.pihole.uuid]) }
         let visibleSignature = Dictionary(snapshots.map { ($0.id, Self.visibleSignature(of: $0)) },
                                           uniquingKeysWith: { first, _ in first })
         let fingerprints = Dictionary(snapshots.map { ($0.id, $0.contentFingerprint) },
@@ -165,7 +169,8 @@ final class WidgetSnapshotPublisher {
     }
 
     private func refreshAfterWidgetAction() async {
-        guard let updaters = dataManager.listUpdater?.dataUpdaters else { return }
+        let updaters = updaters()
+        guard !updaters.isEmpty else { return }
         await withTaskGroup(of: Void.self) { group in
             for updater in updaters {
                 group.addTask { await updater.refreshNow(includeSupplementaryData: false) }

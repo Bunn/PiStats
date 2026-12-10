@@ -24,7 +24,10 @@ class PiholeDataManager: ObservableObject {
     private let alertEngine = AlertEngine(rules: AlertEngine.defaultRules,
                                           notifier: LocalNotificationDispatcher(),
                                           settings: AlertSettingsStore.load())
-    private lazy var widgetPublisher = WidgetSnapshotPublisher(dataManager: self)
+    private lazy var widgetPublisher = WidgetSnapshotPublisher(
+        updaters: { [unowned self] in self.listUpdater?.dataUpdaters ?? [] },
+        changes: objectWillChange.map { _ in () }.eraseToAnyPublisher()
+    )
     private lazy var monitoringScheduler = MacMonitoringScheduler(engine: alertEngine) { [weak self] in
         self?.currentSnapshots() ?? []
     }

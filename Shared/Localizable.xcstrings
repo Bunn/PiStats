@@ -4,6 +4,66 @@
     "" : {
 
     },
+    "Add a Pi-hole in Pi Stats first." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicione um Pi-hole no Pi Stats primeiro."
+          }
+        }
+      }
+    },
+    "Blocking Enabled" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloqueio ativado"
+          }
+        }
+      }
+    },
+    "Couldn't reach your Pi-hole." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível acessar seu Pi-hole."
+          }
+        }
+      }
+    },
+    "Pause Seconds" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segundos de pausa"
+          }
+        }
+      }
+    },
+    "Pi-hole ID" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID do Pi-hole"
+          }
+        }
+      }
+    },
+    "Set Pi-hole Blocking" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Definir bloqueio do Pi-hole"
+          }
+        }
+      }
+    },
     "·" : {
 
     },

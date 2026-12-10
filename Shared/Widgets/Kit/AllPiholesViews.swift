@@ -1,6 +1,6 @@
 //
-//  AllPiholesWidget.swift
-//  PiStatsMacWidget
+//  AllPiholesViews.swift
+//  PiStats widgets (iOS and macOS)
 //
 //  For people with more than one Pi-hole: the whole network at a glance and a
 //  single button to pause or resume all of them.
@@ -9,21 +9,6 @@
 import PiStatsCore
 import SwiftUI
 import WidgetKit
-
-struct AllPiholesWidget: Widget {
-    static let kind = "dev.bunn.holestats.widget.all"
-
-    var body: some WidgetConfiguration {
-        AppIntentConfiguration(kind: Self.kind,
-                               intent: AllPiholesConfiguration.self,
-                               provider: FleetProvider()) { entry in
-            AllPiholesWidgetView(entry: entry)
-        }
-        .configurationDisplayName("All Pi-holes")
-        .description("Every Pi-hole at a glance, with one button to pause or resume them all.")
-        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
-    }
-}
 
 struct AllPiholesWidgetView: View {
     let entry: FleetEntry
@@ -203,22 +188,4 @@ private struct FleetRow: View {
             .opacity(state == .unreachable ? 0.6 : 1)
         }
     }
-}
-
-#Preview("Small", as: .systemSmall) {
-    AllPiholesWidget()
-} timeline: {
-    SampleData.fleetEntry
-}
-
-#Preview("Medium", as: .systemMedium) {
-    AllPiholesWidget()
-} timeline: {
-    SampleData.fleetEntry
-}
-
-#Preview("Large", as: .systemLarge) {
-    AllPiholesWidget()
-} timeline: {
-    SampleData.fleetEntry
 }

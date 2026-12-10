@@ -19,7 +19,11 @@ struct StatusBackdrop: View {
 
     var body: some View {
         ZStack {
+            #if os(macOS)
             Color(nsColor: .windowBackgroundColor)
+            #else
+            Color(uiColor: .systemBackground)
+            #endif
             RadialGradient(colors: [tint.opacity(0.20), tint.opacity(0)],
                            center: .topLeading,
                            startRadius: 0,
@@ -416,7 +420,7 @@ struct BlockingButton: View {
         case compact
     }
 
-    let intent: SetBlockingIntent
+    let intent: SetPiholeBlockingIntent
     let isResume: Bool
     let duration: PauseDuration
     var style: Style = .wide
@@ -457,7 +461,7 @@ extension BlockingButton {
     init?(snapshot: PiholeWidgetSnapshot, state: BlockingState, duration: PauseDuration, style: Style = .wide) {
         guard state.canToggle else { return nil }
         let resume = state.isPaused
-        self.init(intent: SetBlockingIntent(piholeID: snapshot.id, enable: resume, pauseSeconds: duration.seconds),
+        self.init(intent: SetPiholeBlockingIntent(piholeID: snapshot.id, enable: resume, pauseSeconds: duration.seconds),
                   isResume: resume,
                   duration: duration,
                   style: style)
@@ -468,7 +472,7 @@ extension BlockingButton {
         guard !fleet.piholes.isEmpty,
               fleet.unreachableCount < fleet.piholes.count else { return nil }
         let resume = fleet.shouldResume
-        self.init(intent: SetBlockingIntent(piholeID: nil, enable: resume, pauseSeconds: duration.seconds),
+        self.init(intent: SetPiholeBlockingIntent(piholeID: nil, enable: resume, pauseSeconds: duration.seconds),
                   isResume: resume,
                   duration: duration,
                   style: style,

@@ -206,7 +206,6 @@
 				Views/MenuBarIconView.swift,
 				Views/PiholeRowViews.swift,
 				Widgets/WidgetDeepLinkRouter.swift,
-				Widgets/WidgetSnapshotPublisher.swift,
 			);
 			target = 310D5FA82D496998008E611D /* Pi Stats */;
 		};
@@ -238,10 +237,10 @@
 				AppGroup.swift,
 				AppStoreScreenshotData.swift,
 				Colors.xcassets,
-				DataUpdater/PiholeConnectionState.swift,
 				DataUpdater/PiholeConfigurationChangeScope.swift,
 				DataUpdater/PiholeConfigurationSyncError.swift,
 				DataUpdater/PiholeConfigurationSyncOptions.swift,
+				DataUpdater/PiholeConnectionState.swift,
 				DataUpdater/PiholeListUpdating.swift,
 				DataUpdater/PiholeSummaryData.swift,
 				DataUpdater/PiholeSummaryDataUpdater.swift,
@@ -255,7 +254,6 @@
 				StatType.swift,
 				TemperatureScale.swift,
 				UserDefaultExtensions.swift,
-				WatchSync/PiholeWatchPayload.swift,
 				Views/AdListsView.swift,
 				Views/BlockServicesView.swift,
 				Views/CardViewGrid.swift,
@@ -275,6 +273,10 @@
 				Views/TopClientsView.swift,
 				Views/TopDomainsView.swift,
 				Views/UpstreamsView.swift,
+				WatchSync/PiholeWatchPayload.swift,
+				Widgets/PiholeWidgetSnapshot.swift,
+				Widgets/SetPiholeBlockingIntent.swift,
+				Widgets/WidgetSnapshotPublisher.swift,
 			);
 			target = 310D5F7A2D49698C008E611D /* Pi Stats Mobile */;
 		};
@@ -289,10 +291,10 @@
 				AppGroup.swift,
 				AppStoreScreenshotData.swift,
 				Colors.xcassets,
-				DataUpdater/PiholeConnectionState.swift,
 				DataUpdater/PiholeConfigurationChangeScope.swift,
 				DataUpdater/PiholeConfigurationSyncError.swift,
 				DataUpdater/PiholeConfigurationSyncOptions.swift,
+				DataUpdater/PiholeConnectionState.swift,
 				DataUpdater/PiholeListUpdating.swift,
 				DataUpdater/PiholeSummaryData.swift,
 				DataUpdater/PiholeSummaryDataUpdater.swift,
@@ -322,6 +324,7 @@
 				Views/TopDomainsView.swift,
 				Views/UpstreamsView.swift,
 				Widgets/PiholeWidgetSnapshot.swift,
+				Widgets/WidgetSnapshotPublisher.swift,
 			);
 			target = 310D5FA82D496998008E611D /* Pi Stats */;
 		};
@@ -345,6 +348,20 @@
 				LiveActivity/ReenableIntent.swift,
 				PiholeStorage.swift,
 				UserDefaultExtensions.swift,
+				Widgets/Kit/AllPiholesViews.swift,
+				Widgets/Kit/ControlViews.swift,
+				Widgets/Kit/DashboardViews.swift,
+				Widgets/Kit/PiholeStatusViews.swift,
+				Widgets/Kit/SampleData.swift,
+				Widgets/Kit/SystemMetricsViews.swift,
+				Widgets/Kit/TopListViews.swift,
+				Widgets/Kit/WidgetComponents.swift,
+				Widgets/Kit/WidgetDataSource.swift,
+				Widgets/Kit/WidgetOptions.swift,
+				Widgets/Kit/WidgetTheme.swift,
+				Widgets/Kit/WidgetTimelines.swift,
+				Widgets/PiholeWidgetSnapshot.swift,
+				Widgets/SetPiholeBlockingIntent.swift,
 			);
 			target = 311A98C02E11BEDB00C36B1C /* PiStatsWidgetExtension */;
 		};
@@ -385,7 +402,20 @@
 				KeyChainPasswordItem.swift,
 				PiholeStorage.swift,
 				UserDefaultExtensions.swift,
+				Widgets/Kit/AllPiholesViews.swift,
+				Widgets/Kit/ControlViews.swift,
+				Widgets/Kit/DashboardViews.swift,
+				Widgets/Kit/PiholeStatusViews.swift,
+				Widgets/Kit/SampleData.swift,
+				Widgets/Kit/SystemMetricsViews.swift,
+				Widgets/Kit/TopListViews.swift,
+				Widgets/Kit/WidgetComponents.swift,
+				Widgets/Kit/WidgetDataSource.swift,
+				Widgets/Kit/WidgetOptions.swift,
+				Widgets/Kit/WidgetTheme.swift,
+				Widgets/Kit/WidgetTimelines.swift,
 				Widgets/PiholeWidgetSnapshot.swift,
+				Widgets/SetPiholeBlockingIntent.swift,
 			);
 			target = AB1000000000000000000002 /* PiStatsMacWidgetExtension */;
 		};
@@ -1282,7 +1312,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 5.1;
+				MARKETING_VERSION = 5.3;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.bunn.PiStatsMobile;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -1318,7 +1348,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 5.1;
+				MARKETING_VERSION = 5.3;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.bunn.PiStatsMobile;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -1338,7 +1368,7 @@
 				DEVELOPMENT_TEAM = B2RUA6XMHC;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
-				MARKETING_VERSION = 5.1;
+				MARKETING_VERSION = 5.3;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.bunn.iOSTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -1358,7 +1388,7 @@
 				DEVELOPMENT_TEAM = B2RUA6XMHC;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
-				MARKETING_VERSION = 5.1;
+				MARKETING_VERSION = 5.3;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.bunn.iOSTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -1378,7 +1408,7 @@
 				DEVELOPMENT_TEAM = B2RUA6XMHC;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
-				MARKETING_VERSION = 5.1;
+				MARKETING_VERSION = 5.3;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.bunn.iOSUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -1397,7 +1427,7 @@
 				DEVELOPMENT_TEAM = B2RUA6XMHC;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
-				MARKETING_VERSION = 5.1;
+				MARKETING_VERSION = 5.3;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.bunn.iOSUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -1486,7 +1516,7 @@
 				DEVELOPMENT_TEAM = B2RUA6XMHC;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 15.2;
-				MARKETING_VERSION = 5.1;
+				MARKETING_VERSION = 5.3;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.bunn.macOSTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
@@ -1505,7 +1535,7 @@
 				DEVELOPMENT_TEAM = B2RUA6XMHC;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 15.2;
-				MARKETING_VERSION = 5.1;
+				MARKETING_VERSION = 5.3;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.bunn.macOSTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
@@ -1523,7 +1553,7 @@
 				DEVELOPMENT_TEAM = B2RUA6XMHC;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 15.2;
-				MARKETING_VERSION = 5.1;
+				MARKETING_VERSION = 5.3;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.bunn.macOSUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
@@ -1541,7 +1571,7 @@
 				DEVELOPMENT_TEAM = B2RUA6XMHC;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 15.2;
-				MARKETING_VERSION = 5.1;
+				MARKETING_VERSION = 5.3;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.bunn.macOSUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
@@ -1570,7 +1600,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 5.1;
+				MARKETING_VERSION = 5.3;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.bunn.PiStatsMobile.PiStatsWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -1600,7 +1630,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 5.1;
+				MARKETING_VERSION = 5.3;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.bunn.PiStatsMobile.PiStatsWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -1630,7 +1660,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 5.1;
+				MARKETING_VERSION = 5.3;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.bunn.PiStatsMobile.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
@@ -1664,7 +1694,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 5.1;
+				MARKETING_VERSION = 5.3;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.bunn.PiStatsMobile.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
@@ -1689,7 +1719,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = B2RUA6XMHC;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 5.1;
+				MARKETING_VERSION = 5.3;
 				PRODUCT_BUNDLE_IDENTIFIER = "dev.bunn.PiStatsMini-Watch-AppTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
@@ -1712,7 +1742,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = B2RUA6XMHC;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 5.1;
+				MARKETING_VERSION = 5.3;
 				PRODUCT_BUNDLE_IDENTIFIER = "dev.bunn.PiStatsMini-Watch-AppTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
@@ -1735,7 +1765,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = B2RUA6XMHC;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 5.1;
+				MARKETING_VERSION = 5.3;
 				PRODUCT_BUNDLE_IDENTIFIER = "dev.bunn.PiStatsMini-Watch-AppUITests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
@@ -1757,7 +1787,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = B2RUA6XMHC;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 5.1;
+				MARKETING_VERSION = 5.3;
 				PRODUCT_BUNDLE_IDENTIFIER = "dev.bunn.PiStatsMini-Watch-AppUITests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;

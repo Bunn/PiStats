@@ -22,10 +22,6 @@ struct AppGroup {
     /// (`$(AppIdentifierPrefix)dev.bunn.holestats.shared`).
     static let keychainAccessGroup: String? = teamPrefixedInfoValue("PiStatsKeychainAccessGroup")
 
-    static var containerURL: URL? {
-        FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: name)
-    }
-
     /// Info.plist values built from `$(TeamIdentifierPrefix)…`. Unsigned builds
     /// leave the prefix empty; treat those as missing.
     private static func teamPrefixedInfoValue(_ key: String) -> String? {
@@ -39,6 +35,10 @@ struct AppGroup {
     #else
     static let name = "group.dev.bunn.PiStatsMobile"
     #endif
+
+    static var containerURL: URL? {
+        FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: name)
+    }
 
     /// True when running inside an app extension (e.g. the widget).
     static let isRunningInExtension: Bool = Bundle.main.bundleURL.pathExtension == "appex"

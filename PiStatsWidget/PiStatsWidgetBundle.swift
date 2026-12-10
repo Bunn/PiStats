@@ -12,10 +12,12 @@ import SwiftUI
 struct PiStatsWidgetBundle: WidgetBundle {
     var body: some Widget {
         PiStatsOverviewWidget()
-        PiholeSystemMetricsWidget()
+        PiStatusControlWidget()
+        AllPiholesWidget()
         PiTopDomainsWidget()
         PiTopClientsWidget()
-        PiStatusControlWidget()
+        PiholeSystemMetricsWidget()
+        PiholeLockScreenWidget()
         DisableLiveActivity()
         PiStatsWidgetControl()
         PiholeQuickDisableControl()

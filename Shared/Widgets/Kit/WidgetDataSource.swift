@@ -1,10 +1,11 @@
 //
 //  WidgetDataSource.swift
-//  PiStatsMacWidget
+//  PiStats widgets (iOS and macOS)
 //
-//  Widgets read the snapshot the menu bar app keeps up to date. Only when the
-//  app hasn't written recently (it is not running) does the widget talk to
-//  the Pi-hole itself, and it shares the result through the same file.
+//  Widgets read the snapshot the app keeps up to date while it runs. When the
+//  app hasn't written recently, a widget talks to the Pi-hole itself and
+//  shares the result through the same file, so other widgets reuse it
+//  instead of each opening their own API session.
 //
 
 import Foundation
@@ -66,8 +67,16 @@ enum WidgetDataSource {
         }
 
         return Result(piholes: snapshots,
-                      temperatureScale: file.temperatureScale,
+                      temperatureScale: temperatureScale(),
                       hasConfiguredPiholes: !piholes.isEmpty)
+    }
+
+    /// The app's setting, or the locale's convention when it was never set.
+    static func temperatureScale() -> Int {
+        if let stored = UserDefaults.shared().object(forKey: "temperatureScale") as? Int {
+            return stored
+        }
+        return Locale.current.measurementSystem == .metric ? 0 : 1
     }
 
     // MARK: - Live fetch

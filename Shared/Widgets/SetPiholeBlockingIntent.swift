@@ -1,10 +1,15 @@
 //
-//  BlockingIntents.swift
-//  PiStatsMacWidget
+//  SetPiholeBlockingIntent.swift
+//  PiStats widgets (iOS and macOS)
 //
-//  The Pause / Resume buttons. They talk to the Pi-hole directly, update the
-//  shared snapshot right away so every widget flips instantly, and nudge the
-//  menu bar app to refresh.
+//  The widgets' Pause / Resume buttons. They talk to the Pi-hole directly,
+//  update the shared snapshot right away so every widget flips instantly, and
+//  nudge the app to refresh.
+//
+//  On iOS this is compiled into BOTH the app and the widget extension and
+//  conforms to LiveActivityIntent, so the system runs it in the app process,
+//  the only place the "blocking paused" Live Activity can be started from
+//  (see QuickDisableIntent).
 //
 
 import AppIntents
@@ -12,7 +17,7 @@ import Foundation
 import PiStatsCore
 import WidgetKit
 
-struct SetBlockingIntent: AppIntent {
+struct SetPiholeBlockingIntent: AppIntent {
     static let title: LocalizedStringResource = "Set Pi-hole Blocking"
     static let isDiscoverable = false
 
@@ -36,10 +41,10 @@ struct SetBlockingIntent: AppIntent {
     }
 
     func perform() async throws -> some IntentResult {
-        let piholes = WidgetDataSource.configuredPiholes()
+        let piholes = DefaultPiholeStorage().restoreAllPiholes()
         let targets = UUID(uuidString: piholeID).map { id in piholes.filter { $0.uuid == id } } ?? piholes
         guard !targets.isEmpty else {
-            throw BlockingIntentError.noPiholes
+            throw SetPiholeBlockingError.noPiholes
         }
 
         let timer = pauseSeconds > 0 ? pauseSeconds : nil
@@ -65,7 +70,7 @@ struct SetBlockingIntent: AppIntent {
         }
 
         guard !outcomes.isEmpty else {
-            throw BlockingIntentError.unreachable
+            throw SetPiholeBlockingError.unreachable
         }
 
         // Optimistically reflect the new state everywhere.
@@ -82,13 +87,25 @@ struct SetBlockingIntent: AppIntent {
         }
         PiholeWidgetSnapshotStore.update(updated)
 
+        #if os(iOS)
+        if shouldEnable {
+            await DisableActivityController().end()
+        } else if let pausedUntil, outcomes.values.contains(.disabled) {
+            DisableActivityController().start(until: pausedUntil)
+        }
+        #endif
+
         WidgetCenter.shared.reloadAllTimelines()
         WidgetBridge.postBlockingDidChange()
         return .result()
     }
 }
 
-enum BlockingIntentError: Error, CustomLocalizedStringResourceConvertible {
+#if os(iOS)
+extension SetPiholeBlockingIntent: LiveActivityIntent {}
+#endif
+
+enum SetPiholeBlockingError: Error, CustomLocalizedStringResourceConvertible {
     case noPiholes
     case unreachable
 

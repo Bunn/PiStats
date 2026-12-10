@@ -5,6 +5,7 @@
 //  Created by Fernando Bunn on 22/02/2025.
 //
 
+import Combine
 import SwiftUI
 import PiStatsCore
 
@@ -19,6 +20,7 @@ struct PiholeStatsList: View {
     private let automaticallyUpdates: Bool
 
     @State private var columnCount = 2
+    @State private var widgetPublisher: WidgetSnapshotPublisher?
 
     private var isRegularWidth: Bool {
         horizontalSizeClass == .regular
@@ -39,12 +41,17 @@ struct PiholeStatsList: View {
     }
 
     var body: some View {
-        ScrollView {
-            content
-                .frame(maxWidth: isRegularWidth ? maxContentWidth : .infinity)
-                .frame(maxWidth: .infinity)
-                .padding(.horizontal, isRegularWidth ? regularHorizontalInset : 0)
-                .padding(.vertical, isRegularWidth ? 16 : 0)
+        ScrollViewReader { proxy in
+            ScrollView {
+                content
+                    .frame(maxWidth: isRegularWidth ? maxContentWidth : .infinity)
+                    .frame(maxWidth: .infinity)
+                    .padding(.horizontal, isRegularWidth ? regularHorizontalInset : 0)
+                    .padding(.vertical, isRegularWidth ? 16 : 0)
+            }
+            .onOpenURL { url in
+                handleWidgetLink(url, proxy: proxy)
+            }
         }
         .onGeometryChange(for: Int.self) { proxy in
             resolvedColumnCount(for: proxy.size.width)
@@ -76,13 +83,16 @@ struct PiholeStatsList: View {
         .onAppear {
             if automaticallyUpdates, scenePhase == .active {
                 listUpdater.startUpdating()
+                startWidgetPublisher()
             }
         }
         .onChange(of: scenePhase) { _, newPhase in
             guard automaticallyUpdates else { return }
             if newPhase == .active {
                 listUpdater.startUpdating()
+                startWidgetPublisher()
             } else if newPhase == .background {
+                widgetPublisher?.publishNow()
                 listUpdater.stopUpdating()
             }
         }
@@ -144,6 +154,34 @@ struct PiholeStatsList: View {
         }
     }
 
+    /// Keeps the widgets' shared snapshot current while the app is open, so
+    /// they show what the app shows without opening API sessions of their own.
+    private func startWidgetPublisher() {
+        guard widgetPublisher == nil else { return }
+        let listUpdater = listUpdater
+        let publisher = WidgetSnapshotPublisher(
+            updaters: { listUpdater.dataUpdaters },
+            changes: listUpdater.objectWillChange.map { _ in () }.eraseToAnyPublisher()
+        )
+        publisher.start()
+        widgetPublisher = publisher
+    }
+
+    private func handleWidgetLink(_ url: URL, proxy: ScrollViewProxy) {
+        switch WidgetBridge.destination(for: url) {
+        case .detail(let id):
+            withAnimation {
+                proxy.scrollTo(id, anchor: .top)
+            }
+        case .manage:
+            if listUpdater.dataUpdaters.isEmpty {
+                showAddPiholeSheet = true
+            }
+        case nil:
+            break
+        }
+    }
+
     private func cardView(for dataUpdater: PiholeSummaryDataUpdater) -> some View {
         PiStatsCardView(
             data: dataUpdater.summary,
@@ -152,6 +190,7 @@ struct PiholeStatsList: View {
             settingsStore: settingsStore,
             onSettings: { editingPihole = dataUpdater.pihole }
         )
+        .id(dataUpdater.pihole.uuid)
         .contextMenu {
             Button(action: {
                 editingPihole = dataUpdater.pihole

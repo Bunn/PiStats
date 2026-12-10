@@ -9,6 +9,17 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>dev.bunn.PiStatsMobile.widget</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>pistats</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 </dict>

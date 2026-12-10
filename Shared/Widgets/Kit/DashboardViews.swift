@@ -1,6 +1,6 @@
 //
-//  PiholeDashboardWidget.swift
-//  PiStatsMacWidget
+//  DashboardViews.swift
+//  PiStats widgets (iOS and macOS)
 //
 //  Everything at a glance: status, totals, the day's traffic, who and what
 //  is being blocked, and (extra large) how the device itself is doing.
@@ -9,21 +9,6 @@
 import PiStatsCore
 import SwiftUI
 import WidgetKit
-
-struct PiholeDashboardWidget: Widget {
-    static let kind = "dev.bunn.holestats.widget.dashboard"
-
-    var body: some WidgetConfiguration {
-        AppIntentConfiguration(kind: Self.kind,
-                               intent: PiholeWidgetConfiguration.self,
-                               provider: PiholeProvider()) { entry in
-            PiholeDashboardWidgetView(entry: entry)
-        }
-        .configurationDisplayName("Pi-hole Dashboard")
-        .description("Totals, the last 24 hours, and the top blocked domains and clients.")
-        .supportedFamilies([.systemLarge, .systemExtraLarge])
-    }
-}
 
 struct PiholeDashboardWidgetView: View {
     let entry: PiholeEntry
@@ -184,16 +169,4 @@ struct DeviceStrip: View {
         .padding(.vertical, 5)
         .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(TintedFill(tint: .gray, opacity: 0.08)))
     }
-}
-
-#Preview("Large", as: .systemLarge) {
-    PiholeDashboardWidget()
-} timeline: {
-    SampleData.entry
-}
-
-#Preview("Extra Large", as: .systemExtraLarge) {
-    PiholeDashboardWidget()
-} timeline: {
-    SampleData.entry
 }

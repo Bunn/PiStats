@@ -1,6 +1,6 @@
 //
-//  PiholeStatusWidget.swift
-//  PiStatsMacWidget
+//  PiholeStatusViews.swift
+//  PiStats widgets (iOS and macOS)
 //
 //  The everyday widget: is it protecting me, how much did it block, and a
 //  one-click pause.
@@ -9,21 +9,6 @@
 import PiStatsCore
 import SwiftUI
 import WidgetKit
-
-struct PiholeStatusWidget: Widget {
-    static let kind = "dev.bunn.holestats.widget.status"
-
-    var body: some WidgetConfiguration {
-        AppIntentConfiguration(kind: Self.kind,
-                               intent: PiholeWidgetConfiguration.self,
-                               provider: PiholeProvider()) { entry in
-            PiholeStatusWidgetView(entry: entry)
-        }
-        .configurationDisplayName("Pi-hole")
-        .description("See whether your Pi-hole is protecting you, and pause it with one click.")
-        .supportedFamilies([.systemSmall, .systemMedium])
-    }
-}
 
 struct PiholeStatusWidgetView: View {
     let entry: PiholeEntry
@@ -56,6 +41,7 @@ struct PiholeStatusSummary: View {
     let snapshot: PiholeWidgetSnapshot
     let state: BlockingState
     let pauseDuration: PauseDuration
+    var showsButton = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -81,7 +67,7 @@ struct PiholeStatusSummary: View {
 
             Spacer(minLength: 6)
 
-            if let button = BlockingButton(snapshot: snapshot, state: state, duration: pauseDuration) {
+            if showsButton, let button = BlockingButton(snapshot: snapshot, state: state, duration: pauseDuration) {
                 button
             } else {
                 UpdatedLabel(date: snapshot.lastUpdated, isReachable: snapshot.isReachable)
@@ -116,18 +102,4 @@ struct PiholeHistoryPanel: View {
             ChartLegend()
         }
     }
-}
-
-#Preview("Small", as: .systemSmall) {
-    PiholeStatusWidget()
-} timeline: {
-    SampleData.entry
-    PiholeEntry(date: .now, snapshot: SampleData.cabin)
-}
-
-#Preview("Medium", as: .systemMedium) {
-    PiholeStatusWidget()
-} timeline: {
-    SampleData.entry
-    PiholeEntry(date: .now, snapshot: SampleData.cabin)
 }

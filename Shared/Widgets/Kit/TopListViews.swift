@@ -1,6 +1,6 @@
 //
-//  TopListWidget.swift
-//  PiStatsMacWidget
+//  TopListViews.swift
+//  PiStats widgets (iOS and macOS)
 //
 //  A ranking you choose: top blocked or allowed domains, or the busiest and
 //  most-blocked clients, with bars to compare them at a glance.
@@ -10,21 +10,6 @@ import PiStatsCore
 import SwiftUI
 import WidgetKit
 
-struct TopListWidget: Widget {
-    static let kind = "dev.bunn.holestats.widget.toplist"
-
-    var body: some WidgetConfiguration {
-        AppIntentConfiguration(kind: Self.kind,
-                               intent: TopListConfiguration.self,
-                               provider: TopListProvider()) { entry in
-            TopListWidgetView(entry: entry)
-        }
-        .configurationDisplayName("Top List")
-        .description("Top blocked or allowed domains, or your busiest clients.")
-        .supportedFamilies([.systemMedium, .systemLarge])
-    }
-}
-
 struct TopListWidgetView: View {
     let entry: PiholeEntry
     @Environment(\.widgetFamily) private var family
@@ -33,6 +18,7 @@ struct TopListWidgetView: View {
         if let snapshot = entry.snapshot {
             let kind = entry.listKind
             let isLarge = family == .systemLarge
+            let isSmall = family == .systemSmall
             VStack(alignment: .leading, spacing: isLarge ? 10 : 7) {
                 HStack(spacing: 6) {
                     Image(systemName: kind.symbol)
@@ -43,10 +29,12 @@ struct TopListWidgetView: View {
                         .font(isLarge ? .headline : .system(size: 13, weight: .semibold))
                         .lineLimit(1)
                     Spacer(minLength: 6)
-                    Text(snapshot.name)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
+                    if !isSmall {
+                        Text(snapshot.name)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
                 }
 
                 RankedList(items: kind.items(in: snapshot),
@@ -67,16 +55,4 @@ struct TopListWidgetView: View {
             NoPiholesView()
         }
     }
-}
-
-#Preview("Medium", as: .systemMedium) {
-    TopListWidget()
-} timeline: {
-    SampleData.entry
-}
-
-#Preview("Large", as: .systemLarge) {
-    TopListWidget()
-} timeline: {
-    SampleData.entry(listKind: .clients)
 }

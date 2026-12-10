@@ -1,6 +1,6 @@
 //
 //  WidgetTimelines.swift
-//  PiStatsMacWidget
+//  PiStats widgets (iOS and macOS)
 //
 
 import Foundation
@@ -65,63 +65,37 @@ private func selectSnapshot(_ id: UUID?, in piholes: [PiholeWidgetSnapshot]) -> 
 
 // MARK: - Single Pi-hole
 
-struct PiholeProvider: AppIntentTimelineProvider {
+/// Serves every per-Pi-hole widget, whatever configuration intent it uses.
+struct PiholeProvider<Intent: PiholeWidgetIntent>: AppIntentTimelineProvider {
     func placeholder(in context: Context) -> PiholeEntry {
         SampleData.entry
     }
 
-    func snapshot(for configuration: PiholeWidgetConfiguration, in context: Context) async -> PiholeEntry {
-        if context.isPreview { return SampleData.entry }
-        return await makeEntry(for: configuration, includeDetails: context.family != .systemSmall)
-    }
-
-    func timeline(for configuration: PiholeWidgetConfiguration, in context: Context) async -> Timeline<PiholeEntry> {
-        let entry = await makeEntry(for: configuration, includeDetails: context.family != .systemSmall)
-        return Schedule.timeline(entry, pauses: entry.snapshot.map { [$0] } ?? [], at: entry.at)
-    }
-
-    private func makeEntry(for configuration: PiholeWidgetConfiguration, includeDetails: Bool) async -> PiholeEntry {
-        let selectedID = configuration.pihole?.id
-        let result = await WidgetDataSource.load(liveRefresh: { piholes in
-            selectSnapshot(selectedID, in: piholes).map { [$0.id] } ?? []
-        }, includeDetails: includeDetails)
-
-        var entry = PiholeEntry(date: .now, snapshot: selectSnapshot(selectedID, in: result.piholes))
-        entry.pauseDuration = configuration.pauseDuration
-        entry.temperatureScale = result.temperatureScale
-        return entry
-    }
-}
-
-// MARK: - Top lists
-
-struct TopListProvider: AppIntentTimelineProvider {
-    func placeholder(in context: Context) -> PiholeEntry {
-        SampleData.entry
-    }
-
-    func snapshot(for configuration: TopListConfiguration, in context: Context) async -> PiholeEntry {
+    func snapshot(for configuration: Intent, in context: Context) async -> PiholeEntry {
         if context.isPreview {
             var entry = SampleData.entry
-            entry.listKind = configuration.list
+            entry.listKind = configuration.selectedListKind
+            entry.pauseDuration = configuration.selectedPauseDuration
             return entry
         }
         return await makeEntry(for: configuration)
     }
 
-    func timeline(for configuration: TopListConfiguration, in context: Context) async -> Timeline<PiholeEntry> {
+    func timeline(for configuration: Intent, in context: Context) async -> Timeline<PiholeEntry> {
         let entry = await makeEntry(for: configuration)
-        return Timeline(entries: [entry], policy: .after(.now.addingTimeInterval(15 * 60)))
+        return Schedule.timeline(entry, pauses: entry.snapshot.map { [$0] } ?? [], at: entry.at)
     }
 
-    private func makeEntry(for configuration: TopListConfiguration) async -> PiholeEntry {
-        let selectedID = configuration.pihole?.id
+    private func makeEntry(for configuration: Intent) async -> PiholeEntry {
+        let selectedID = configuration.selectedPiholeID
         let result = await WidgetDataSource.load(liveRefresh: { piholes in
             selectSnapshot(selectedID, in: piholes).map { [$0.id] } ?? []
         })
 
         var entry = PiholeEntry(date: .now, snapshot: selectSnapshot(selectedID, in: result.piholes))
-        entry.listKind = configuration.list
+        entry.pauseDuration = configuration.selectedPauseDuration
+        entry.listKind = configuration.selectedListKind
+        entry.temperatureScale = result.temperatureScale
         return entry
     }
 }
@@ -135,11 +109,11 @@ struct FleetProvider: AppIntentTimelineProvider {
 
     func snapshot(for configuration: AllPiholesConfiguration, in context: Context) async -> FleetEntry {
         if context.isPreview { return SampleData.fleetEntry }
-        return await makeEntry(for: configuration, includeDetails: context.family == .systemLarge)
+        return await makeEntry(for: configuration, includeDetails: context.family != .systemSmall)
     }
 
     func timeline(for configuration: AllPiholesConfiguration, in context: Context) async -> Timeline<FleetEntry> {
-        let entry = await makeEntry(for: configuration, includeDetails: context.family == .systemLarge)
+        let entry = await makeEntry(for: configuration, includeDetails: context.family != .systemSmall)
         return Schedule.timeline(entry, pauses: entry.piholes, at: entry.at)
     }
 
