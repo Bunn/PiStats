@@ -14,8 +14,14 @@ extension Notification.Name {
 
 @main
 struct macOSApp: App {
+    @NSApplicationDelegateAdaptor(MacAppDelegate.self) private var appDelegate
     @StateObject private var prefs = MacPreferences()
     @StateObject private var dataManager = PiholeDataManager()
+
+    init() {
+        // Must run before preferences or Pi-holes are read from the app group.
+        MacAppGroupMigration.migrateIfNeeded()
+    }
 
     var body: some Scene {
         MenuBarExtra {
@@ -26,6 +32,7 @@ struct macOSApp: App {
                 .task {
                     dataManager.startUpdating()
                 }
+                .modifier(WidgetDeepLinkHandler())
                 #if DEBUG
                 .modifier(MacScreenshotStageModifier(dataManager: dataManager))
                 #endif
@@ -36,6 +43,8 @@ struct macOSApp: App {
             MacPiholeDetailWindow(dataManager: dataManager, prefs: prefs, piholeID: piholeID.wrappedValue)
         }
         .defaultSize(width: 880, height: 640)
+        // Widget links are routed by WidgetDeepLinkHandler; don't spawn windows for them.
+        .handlesExternalEvents(matching: [])
 
         WindowGroup(UserText.MenuBar.appName, id: AppIdentifiers.mainWindowSceneId) {
             MacMainView(prefs: prefs, dataManager: dataManager)
@@ -47,6 +56,7 @@ struct macOSApp: App {
                 )
         }
         .windowResizability(.contentSize)
+        .handlesExternalEvents(matching: [])
 
         .commands {
             CommandMenu("Pi-hole") {

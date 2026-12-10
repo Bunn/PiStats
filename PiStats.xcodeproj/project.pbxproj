@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AB100000000000000000000D /* PiStatsCore in Frameworks */ = {isa = PBXBuildFile; productRef = AB100000000000000000000C /* PiStatsCore */; };
+		AB100000000000000000000E /* PiStatsMacWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AB1000000000000000000001 /* PiStatsMacWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		311A98C32E11BEDB00C36B1C /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 311A98C22E11BEDB00C36B1C /* WidgetKit.framework */; };
 		311A98C52E11BEDB00C36B1C /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 311A98C42E11BEDB00C36B1C /* SwiftUI.framework */; };
 		311A98D62E11BEDB00C36B1C /* PiStatsWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 311A98C12E11BEDB00C36B1C /* PiStatsWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -78,6 +80,13 @@
 			remoteGlobalIDString = 319610FA301362D5009205E5;
 			remoteInfo = "PiStatsMini Watch App";
 		};
+		AB1000000000000000000010 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 310D5F0F2D4967F1008E611D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AB1000000000000000000002;
+			remoteInfo = PiStatsMacWidgetExtension;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -103,6 +112,17 @@
 			name = "Embed Watch Content";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AB100000000000000000000F /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				AB100000000000000000000E /* PiStatsMacWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
@@ -122,6 +142,7 @@
 		31961107301362D6009205E5 /* PiStatsMini Watch AppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "PiStatsMini Watch AppTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		31961111301362D6009205E5 /* PiStatsMini Watch AppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "PiStatsMini Watch AppUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		31DCC5112E7F420D00AAEBBC /* pistats.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = pistats.icon; sourceTree = "<group>"; };
+		AB1000000000000000000001 /* PiStatsMacWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PiStatsMacWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -167,6 +188,7 @@
 				Alerting/MacMonitoringScheduler.swift,
 				Assets.xcassets,
 				ContentView.swift,
+				MacAppGroupMigration.swift,
 				macOSApp.swift,
 				MacPiholeSetupView.swift,
 				MacPiholesModel.swift,
@@ -183,6 +205,8 @@
 				Views/MacPiholeDetailView.swift,
 				Views/MenuBarIconView.swift,
 				Views/PiholeRowViews.swift,
+				Widgets/WidgetDeepLinkRouter.swift,
+				Widgets/WidgetSnapshotPublisher.swift,
 			);
 			target = 310D5FA82D496998008E611D /* Pi Stats */;
 		};
@@ -297,6 +321,7 @@
 				Views/TopClientsView.swift,
 				Views/TopDomainsView.swift,
 				Views/UpstreamsView.swift,
+				Widgets/PiholeWidgetSnapshot.swift,
 			);
 			target = 310D5FA82D496998008E611D /* Pi Stats */;
 		};
@@ -344,6 +369,26 @@
 			);
 			target = 319610FA301362D5009205E5 /* PiStatsMini Watch App */;
 		};
+		AB100000000000000000000A /* Exceptions for "MacWidget" folder in "PiStatsMacWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = AB1000000000000000000002 /* PiStatsMacWidgetExtension */;
+		};
+		AB100000000000000000000B /* Exceptions for "Shared" folder in "PiStatsMacWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Actions/PiholeActionService.swift,
+				AppGroup.swift,
+				Colors.xcassets,
+				KeyChainPasswordItem.swift,
+				PiholeStorage.swift,
+				UserDefaultExtensions.swift,
+				Widgets/PiholeWidgetSnapshot.swift,
+			);
+			target = AB1000000000000000000002 /* PiStatsMacWidgetExtension */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -374,6 +419,7 @@
 				310D602F2D496A33008E611D /* Exceptions for "Shared" folder in "Pi Stats Mobile" target */,
 				310D60312D496A7A008E611D /* Exceptions for "Shared" folder in "Pi Stats" target */,
 				311A98EA2E11C13C00C36B1C /* Exceptions for "Shared" folder in "PiStatsWidgetExtension" target */,
+				AB100000000000000000000B /* Exceptions for "Shared" folder in "PiStatsMacWidgetExtension" target */,
 				31961128301362D6009205E5 /* Exceptions for "Shared" folder in "PiStatsMini Watch App" target */,
 			);
 			path = Shared;
@@ -408,6 +454,14 @@
 		31961114301362D6009205E5 /* PiStatsMini Watch AppUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "PiStatsMini Watch AppUITests";
+			sourceTree = "<group>";
+		};
+		AB1000000000000000000009 /* MacWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				AB100000000000000000000A /* Exceptions for "MacWidget" folder in "PiStatsMacWidgetExtension" target */,
+			);
+			path = MacWidget;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -491,6 +545,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AB1000000000000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AB100000000000000000000D /* PiStatsCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -505,6 +567,7 @@
 				310D600B2D496A0F008E611D /* iOS */,
 				310D60172D496A0F008E611D /* macOS */,
 				311A98C62E11BEDB00C36B1C /* PiStatsWidget */,
+				AB1000000000000000000009 /* MacWidget */,
 				319610FC301362D5009205E5 /* PiStatsMini Watch App */,
 				3196110A301362D6009205E5 /* PiStatsMini Watch AppTests */,
 				31961114301362D6009205E5 /* PiStatsMini Watch AppUITests */,
@@ -527,6 +590,7 @@
 				319610FB301362D5009205E5 /* PiStatsMini Watch App.app */,
 				31961107301362D6009205E5 /* PiStatsMini Watch AppTests.xctest */,
 				31961111301362D6009205E5 /* PiStatsMini Watch AppUITests.xctest */,
+				AB1000000000000000000001 /* PiStatsMacWidgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -615,10 +679,12 @@
 				310D5FA52D496998008E611D /* Sources */,
 				310D5FA62D496998008E611D /* Frameworks */,
 				310D5FA72D496998008E611D /* Resources */,
+				AB100000000000000000000F /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				AB1000000000000000000011 /* PBXTargetDependency */,
 			);
 			name = "Pi Stats";
 			packageProductDependencies = (
@@ -761,6 +827,29 @@
 			productReference = 31961111301362D6009205E5 /* PiStatsMini Watch AppUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		AB1000000000000000000002 /* PiStatsMacWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AB1000000000000000000006 /* Build configuration list for PBXNativeTarget "PiStatsMacWidgetExtension" */;
+			buildPhases = (
+				AB1000000000000000000003 /* Sources */,
+				AB1000000000000000000004 /* Frameworks */,
+				AB1000000000000000000005 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				AB1000000000000000000009 /* MacWidget */,
+			);
+			name = PiStatsMacWidgetExtension;
+			packageProductDependencies = (
+				AB100000000000000000000C /* PiStatsCore */,
+			);
+			productName = PiStatsMacWidgetExtension;
+			productReference = AB1000000000000000000001 /* PiStatsMacWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -807,6 +896,9 @@
 						CreatedOnToolsVersion = 26.5;
 						TestTargetID = 319610FA301362D5009205E5;
 					};
+					AB1000000000000000000002 = {
+						CreatedOnToolsVersion = 27.2;
+					};
 				};
 			};
 			buildConfigurationList = 310D5F122D4967F1008E611D /* Build configuration list for PBXProject "PiStats" */;
@@ -834,6 +926,7 @@
 				319610FA301362D5009205E5 /* PiStatsMini Watch App */,
 				31961106301362D6009205E5 /* PiStatsMini Watch AppTests */,
 				31961110301362D6009205E5 /* PiStatsMini Watch AppUITests */,
+				AB1000000000000000000002 /* PiStatsMacWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -905,6 +998,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		3196110F301362D6009205E5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AB1000000000000000000005 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -984,6 +1084,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AB1000000000000000000003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -1026,6 +1133,11 @@
 			isa = PBXTargetDependency;
 			target = 319610FA301362D5009205E5 /* PiStatsMini Watch App */;
 			targetProxy = 31961119301362D6009205E5 /* PBXContainerItemProxy */;
+		};
+		AB1000000000000000000011 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AB1000000000000000000002 /* PiStatsMacWidgetExtension */;
+			targetProxy = AB1000000000000000000010 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -1322,7 +1434,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.2;
-				MARKETING_VERSION = 5.2;
+				MARKETING_VERSION = 5.3;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.bunn.holestats;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
@@ -1356,7 +1468,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.2;
-				MARKETING_VERSION = 5.2;
+				MARKETING_VERSION = 5.3;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.bunn.holestats;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
@@ -1661,6 +1773,66 @@
 			};
 			name = Release;
 		};
+		AB1000000000000000000007 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = MacWidget/MacWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 40;
+				DEVELOPMENT_TEAM = B2RUA6XMHC;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MacWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Pi Stats";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.2;
+				MARKETING_VERSION = 5.3;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.bunn.holestats.PiStatsWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AB1000000000000000000008 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = MacWidget/MacWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 40;
+				DEVELOPMENT_TEAM = B2RUA6XMHC;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MacWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Pi Stats";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.2;
+				MARKETING_VERSION = 5.3;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.bunn.holestats.PiStatsWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1763,6 +1935,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		AB1000000000000000000006 /* Build configuration list for PBXNativeTarget "PiStatsMacWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AB1000000000000000000007 /* Debug */,
+				AB1000000000000000000008 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -1787,6 +1968,10 @@
 			productName = PiStatsUI;
 		};
 		31961127301362D6009205E5 /* PiStatsCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PiStatsCore;
+		};
+		AB100000000000000000000C /* PiStatsCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = PiStatsCore;
 		};

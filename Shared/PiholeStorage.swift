@@ -68,20 +68,40 @@ private struct PiholeCredential {
     private static let serviceName = "PiHoleStatsService"
     let accountName: String
     private let passwordItem: KeychainPasswordItem
+    #if os(macOS)
+    /// Where the Mac app stored passwords before widgets existed: the
+    /// file-based login keychain, readable only by the app itself. Only the app
+    /// process touches it (an extension would trigger a keychain prompt), and
+    /// it is migrated into the shared data protection keychain on first read.
+    private let legacyPasswordItem: KeychainPasswordItem?
+    #endif
 
     init(accountName: String) {
         self.accountName = accountName
-        #if os(iOS) || os(tvOS) || os(watchOS)
-        let accessGroup: String? = AppGroup.name
+        #if os(macOS)
+        if let sharedGroup = AppGroup.keychainAccessGroup {
+            self.passwordItem = KeychainPasswordItem(
+                service: Self.serviceName,
+                account: accountName,
+                accessGroup: sharedGroup,
+                useDataProtectionKeychain: true
+            )
+            self.legacyPasswordItem = AppGroup.isRunningInExtension ? nil : KeychainPasswordItem(
+                service: Self.serviceName,
+                account: accountName,
+                accessGroup: nil
+            )
+        } else {
+            self.passwordItem = KeychainPasswordItem(service: Self.serviceName, account: accountName, accessGroup: nil)
+            self.legacyPasswordItem = nil
+        }
         #else
-        // On macOS, avoid specifying an access group unless entitlements are configured
-        let accessGroup: String? = nil
-        #endif
         self.passwordItem = KeychainPasswordItem(
             service: Self.serviceName,
             account: accountName,
-            accessGroup: accessGroup
+            accessGroup: AppGroup.name
         )
+        #endif
         //migratePasswordItemIfNecessary(accountName)
     }
 
@@ -102,19 +122,41 @@ private struct PiholeCredential {
 
     var password: String {
         get {
-            do {
-                return try passwordItem.readPassword()
-            } catch {
-                return ""
+            if let password = try? passwordItem.readPassword() {
+                return password
             }
+            #if os(macOS)
+            if let legacyPasswordItem,
+               let legacyPassword = try? legacyPasswordItem.readPassword(),
+               !legacyPassword.isEmpty {
+                // Copy into the shared keychain so the widget can read it too.
+                // The legacy item is kept until the password is next saved.
+                try? passwordItem.savePassword(legacyPassword)
+                return legacyPassword
+            }
+            #endif
+            return ""
         }
         set {
-            try? passwordItem.savePassword(newValue)
+            do {
+                try passwordItem.savePassword(newValue)
+                #if os(macOS)
+                try? legacyPasswordItem?.deleteItem()
+                #endif
+            } catch {
+                #if os(macOS)
+                // Shared keychain unavailable (e.g. unsigned build): keep the app working.
+                try? legacyPasswordItem?.savePassword(newValue)
+                #endif
+            }
         }
     }
 
     func delete() {
         try? passwordItem.deleteItem()
+        #if os(macOS)
+        try? legacyPasswordItem?.deleteItem()
+        #endif
     }
 }
 

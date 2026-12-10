@@ -26,12 +26,17 @@ struct KeychainPasswordItem {
     
     let accessGroup: String?
 
+    /// On macOS, opt into the data protection keychain, which is the one that
+    /// supports sharing items with app extensions through access groups.
+    let useDataProtectionKeychain: Bool
+
     // MARK: Intialization
     
-    init(service: String, account: String, accessGroup: String? = nil) {
+    init(service: String, account: String, accessGroup: String? = nil, useDataProtectionKeychain: Bool = false) {
         self.service = service
         self.account = account
         self.accessGroup = accessGroup
+        self.useDataProtectionKeychain = useDataProtectionKeychain
     }
     
     // MARK: Keychain access
@@ -41,7 +46,7 @@ struct KeychainPasswordItem {
             Build a query to find the item that matches the service, account and
             access group.
         */
-        var query = KeychainPasswordItem.keychainQuery(withService: service, account: account, accessGroup: accessGroup)
+        var query = keychainQuery()
         query[kSecMatchLimit as String] = kSecMatchLimitOne
         query[kSecReturnAttributes as String] = kCFBooleanTrue
         query[kSecReturnData as String] = kCFBooleanTrue
@@ -79,7 +84,7 @@ struct KeychainPasswordItem {
             var attributesToUpdate = [String: AnyObject]()
             attributesToUpdate[kSecValueData as String] = encodedPassword as AnyObject?
 
-            let query = KeychainPasswordItem.keychainQuery(withService: service, account: account, accessGroup: accessGroup)
+            let query = keychainQuery()
             let status = SecItemUpdate(query as CFDictionary, attributesToUpdate as CFDictionary)
             
             // Throw an error if an unexpected status was returned.
@@ -89,8 +94,12 @@ struct KeychainPasswordItem {
                 No password was found in the keychain. Create a dictionary to save
                 as a new keychain item.
             */
-            var newItem = KeychainPasswordItem.keychainQuery(withService: service, account: account, accessGroup: accessGroup)
+            var newItem = keychainQuery()
             newItem[kSecValueData as String] = encodedPassword as AnyObject?
+            if useDataProtectionKeychain {
+                // Widgets can refresh while the screen is locked.
+                newItem[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
+            }
             
             // Add a the new item to the keychain.
             let status = SecItemAdd(newItem as CFDictionary, nil)
@@ -102,7 +111,7 @@ struct KeychainPasswordItem {
 
     func deleteItem() throws {
         // Delete the existing item from the keychain.
-        let query = KeychainPasswordItem.keychainQuery(withService: service, account: account, accessGroup: accessGroup)
+        let query = keychainQuery()
         let status = SecItemDelete(query as CFDictionary)
         
         // Throw an error if an unexpected status was returned.
@@ -110,6 +119,14 @@ struct KeychainPasswordItem {
     }
     
     // MARK: Convenience
+
+    private func keychainQuery() -> [String: AnyObject] {
+        var query = KeychainPasswordItem.keychainQuery(withService: service, account: account, accessGroup: accessGroup)
+        if useDataProtectionKeychain {
+            query[kSecUseDataProtectionKeychain as String] = kCFBooleanTrue
+        }
+        return query
+    }
     
     private static func keychainQuery(withService service: String, account: String? = nil, accessGroup: String? = nil) -> [String: AnyObject] {
         var query = [String: AnyObject]()

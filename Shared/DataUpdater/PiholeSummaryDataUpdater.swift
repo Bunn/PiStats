@@ -251,6 +251,7 @@ final class PiholeSummaryDataUpdater: Identifiable, ObservableObject, ErrorHandl
     func disable() async {
         do {
             let result = try await service.disable(timer: nil)
+            summary.pausedUntil = nil
             updateStatus(with: result)
             recordPrimarySuccess()
         } catch {
@@ -261,6 +262,7 @@ final class PiholeSummaryDataUpdater: Identifiable, ObservableObject, ErrorHandl
     func disable(timer: Int?) async {
         do {
             let result = try await service.disable(timer: timer)
+            summary.pausedUntil = (result == .disabled) ? timer.map { Date.now.addingTimeInterval(TimeInterval($0)) } : nil
             updateStatus(with: result)
             recordPrimarySuccess()
         } catch {
@@ -542,6 +544,7 @@ extension PiholeSummaryDataUpdater {
             if summary.domainsOnList != domains { summary.domainsOnList = domains }
             if summary.percentageBlocked != percentage { summary.percentageBlocked = percentage }
             if summary.totalQueries != queries { summary.totalQueries = queries }
+            if !summary.rawSummary.hasSameValues(as: result) { summary.rawSummary = result }
             summary.hasLoadedSummary = true
         }
     }
@@ -577,8 +580,22 @@ extension PiholeSummaryDataUpdater {
     private func updateStatus(with status: PiholeStatus) {
         withAnimation {
             if summary.status != status { summary.status = status }
+            if status == .enabled { summary.pausedUntil = nil }
             summary.hasLoadedStatus = true
         }
+    }
+}
+
+private extension Optional where Wrapped == PiholeSummary {
+    /// Avoids republishing (and redrawing) when a poll returns identical numbers.
+    func hasSameValues(as other: PiholeSummary) -> Bool {
+        guard let self else { return false }
+        return self.queries == other.queries
+            && self.adsBlocked == other.adsBlocked
+            && self.adsPercentageToday == other.adsPercentageToday
+            && self.domainsBeingBlocked == other.domainsBeingBlocked
+            && self.queriesForwarded == other.queriesForwarded
+            && self.uniqueDomains == other.uniqueDomains
     }
 }
 

@@ -18,6 +18,7 @@ Monitor your Pi-hole instances right from your iPhone, iPad, or Mac menu bar. Pi
 -  Quick enable/disable controls for your Pi-hole
 -  Native iOS app with widgets support
 -  macOS menu bar app for quick access
+-  macOS desktop widgets with one-click pause
 -  Secure credential storage in Keychain
 -  Beautiful charts and metrics
 -  Support for multiple Pi-hole instances

@@ -34,6 +34,10 @@ final class PiholeSummaryData: Identifiable, ObservableObject {
     @Published var hasLoadedSummary = false
     @Published var hasLoadedStatus = false
     @Published var lastSuccessfulRefresh: Date?
+    /// Unformatted summary values, for consumers that need numbers (widgets).
+    @Published var rawSummary: PiholeSummary?
+    /// When blocking was paused with a timer from this app, the time it resumes.
+    @Published var pausedUntil: Date?
 
     var hasPrimaryData: Bool {
         hasLoadedSummary || hasLoadedStatus
@@ -58,6 +62,8 @@ final class PiholeSummaryData: Identifiable, ObservableObject {
         hasLoadedSummary = source.hasLoadedSummary
         hasLoadedStatus = source.hasLoadedStatus
         lastSuccessfulRefresh = source.lastSuccessfulRefresh
+        rawSummary = source.rawSummary
+        pausedUntil = source.pausedUntil
         connectionState = source.hasPrimaryData ? .stale : .idle
     }
 }
