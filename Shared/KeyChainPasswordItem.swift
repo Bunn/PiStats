@@ -28,6 +28,7 @@ struct KeychainPasswordItem {
 
     /// On macOS, opt into the data protection keychain, which is the one that
     /// supports sharing items with app extensions through access groups.
+    /// When false, only the file-based login keychain is used.
     let useDataProtectionKeychain: Bool
 
     // MARK: Intialization
@@ -122,9 +123,12 @@ struct KeychainPasswordItem {
 
     private func keychainQuery() -> [String: AnyObject] {
         var query = KeychainPasswordItem.keychainQuery(withService: service, account: account, accessGroup: accessGroup)
-        if useDataProtectionKeychain {
-            query[kSecUseDataProtectionKeychain as String] = kCFBooleanTrue
-        }
+        #if os(macOS)
+        // Always name the keychain. Without this key, macOS matches items in both
+        // the data protection and the file-based keychain, so deleting a legacy
+        // item would also delete its replacement in the shared keychain.
+        query[kSecUseDataProtectionKeychain as String] = useDataProtectionKeychain ? kCFBooleanTrue : kCFBooleanFalse
+        #endif
         return query
     }
     

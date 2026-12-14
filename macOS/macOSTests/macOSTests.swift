@@ -13,12 +13,51 @@ import Foundation
 @MainActor
 struct macOSTests {
 
+    /// The keychain item the app reads: shared when signed, login keychain otherwise.
+    private func storedPasswordItem(for uuid: UUID) -> KeychainPasswordItem {
+        KeychainPasswordItem(
+            service: "PiHoleStatsService",
+            account: uuid.uuidString,
+            accessGroup: AppGroup.keychainAccessGroup,
+            useDataProtectionKeychain: AppGroup.keychainAccessGroup != nil
+        )
+    }
+
+    /// Uses its own service name, so it never touches real Pi-hole passwords.
+    @Test("Legacy and shared keychain items are independent",
+          .enabled(if: AppGroup.keychainAccessGroup != nil, "Needs a signed build"))
+    func legacyAndSharedKeychainItemsAreIndependent() throws {
+        let service = "PiStatsKeychainTests"
+        let account = UUID().uuidString
+        let shared = KeychainPasswordItem(
+            service: service,
+            account: account,
+            accessGroup: AppGroup.keychainAccessGroup,
+            useDataProtectionKeychain: true
+        )
+        let legacy = KeychainPasswordItem(service: service, account: account)
+        defer {
+            try? shared.deleteItem()
+            try? legacy.deleteItem()
+        }
+
+        try legacy.savePassword("old")
+        try shared.savePassword("new")
+        #expect(try legacy.readPassword() == "old")
+        #expect(try shared.readPassword() == "new")
+
+        // Saving a password removes the legacy copy; the shared one must survive.
+        try legacy.deleteItem()
+        #expect(throws: KeychainPasswordItem.KeychainError.self) { try legacy.readPassword() }
+        #expect(try shared.readPassword() == "new")
+    }
+
     @Test("Add new pihole saves to storage and keychain")
     func addPihole() throws {
         // Arrange: clear any existing list and keychain for a random UUID
         let storage = DefaultPiholeStorage()
         let uuid = UUID()
-        let keychainItem = KeychainPasswordItem(service: "PiHoleStatsService", account: uuid.uuidString, accessGroup: nil)
+        let keychainItem = storedPasswordItem(for: uuid)
         try? keychainItem.deleteItem()
 
         // Start with an empty list
@@ -62,7 +101,7 @@ struct macOSTests {
         #expect(r.password == "new")
 
         // And Keychain reflects the updated password
-        let keychainItem = KeychainPasswordItem(service: "PiHoleStatsService", account: uuid.uuidString, accessGroup: nil)
+        let keychainItem = storedPasswordItem(for: uuid)
         let keychainPassword = try? keychainItem.readPassword()
         #expect(keychainPassword == "new")
     }
@@ -84,7 +123,7 @@ struct macOSTests {
 
         // Assert list empty and keychain cleared
         #expect(storage.restoreAllPiholes().isEmpty)
-        let keychainItem = KeychainPasswordItem(service: "PiHoleStatsService", account: uuid.uuidString, accessGroup: nil)
+        let keychainItem = storedPasswordItem(for: uuid)
         let password = try? keychainItem.readPassword()
         #expect(password == nil)
     }
